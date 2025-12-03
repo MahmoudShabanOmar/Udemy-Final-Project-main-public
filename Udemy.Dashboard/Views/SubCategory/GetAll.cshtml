@@ -1,0 +1,36 @@
+﻿@using Udemy.Application.Dtos.CategoryDTO
+@model IEnumerable<SubCategoryDto>
+@{
+    ViewData["Title"] = "GetAll";
+}
+<h2 class="mb-4">SubCategories</h2>
+<a asp-action="Create" class="btn btn-primary m-3 p-2">Add SubCategory</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>IsDeleted</th>
+            <th>Actions</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+				<td>@item.CategoryName</td>
+                <td>@item.IsDeleted</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

@@ -1,0 +1,50 @@
+﻿@* @using Udemy.Application.Dtos.CategoryDTO *@
+@* @using Udemy.Application.Dtos.CategoryDTO *@
+@using Udemy.Application.Dtos.CatogeryDTO
+
+
+
+@model List<CategoryDTO>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<h2 class="mb-4">Categories</h2>
+<a asp-action="Create" class="btn btn-primary m-3 p-2">Add Category</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Icon</th>
+            <th>IsDeleted</th>
+            <th>Actions</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.IconUrl))
+                    {
+                        <img src="@item.IconUrl" style="width:40px; height:40px; object-fit:cover;" />
+                    }
+                </td>
+                <td>@item.IsDeleted</td>
+                <td>
+                    
+                    <a class="btn btn-primary btn-sm"asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                    @* <a class="btn btn-primary btn-sm" href="/Category/Edit/@item.Id"> Edit</a> *@
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
